@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El libro de FOKS</title>
+<meta name="description" content="Cómo se usa FOKS, paso a paso y con vídeos.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23111722'/%3E%3Cg transform='translate(16 16) scale(.68)' fill='none' stroke='%23e6d7b0' stroke-width='8'%3E%3Ccircle cx='50' cy='50' r='40' pathLength='360' stroke-dasharray='66 24' transform='rotate(12 50 50)'/%3E%3Ccircle cx='50' cy='50' r='13' fill='%23e6d7b0' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="libro.css">
+</head>
+<body>
+<main class="sala" id="sala"><div class="escena"><div class="libro" id="libro">
+  <div class="sombra" id="sombra"></div>
+  <div class="contra" id="contra"></div>
+  <div class="lomo" id="lomo"><b>FOKS</b></div>
+  <div class="canto der" id="cDer"></div><div class="canto aba" id="cAba"></div><div class="canto arr" id="cArr"></div>
+  <div class="monton" id="mIzq"></div><div class="monton" id="mDer"></div>
+  <button class="cinta" id="cinta" aria-label="Ir al índice" tabindex="-1"></button>
+  <section class="hoja der" id="hDer"></section>
+  <div class="tapa" id="tapa"><button class="cara portada" id="portada" aria-label="Abrir el libro de FOKS"></button><div class="cara dorso forro"></div></div>
+  <section class="hoja izq" id="hIzq"></section>
+</div></div></main>
+<button class="abre" id="abre">Abrir el libro</button>
+<nav class="mandos" aria-label="Páginas">
+  <button id="bInd" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+  <button id="bAnt" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <span id="donde" aria-live="polite"></span>
+  <button id="bSig" aria-label="Página siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button id="bCer" aria-label="Cerrar el libro"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</nav>
+<div class="grande" id="grande" role="dialog" aria-modal="true" aria-label="Vídeo en grande" inert></div>
+<script>const VID = {"01_instalar":{"segundos":16.9,"pasos":[{"t":0,"texto":"Abre FOKS. Si Windows avisa: Más información"},{"t":5,"texto":"Pulsa Ejecutar de todas formas"},{"t":6.9,"texto":"Escribe tu código y pulsa Entrar"},{"t":11.3,"texto":"Pulsa Instalar: FOKS se abre solo"}]},"02_primer_dia":{"segundos":15.1,"pasos":[{"t":0,"texto":"Contesta las dos preguntas"},{"t":5.97,"texto":"Elige Estándar o Personalizado"},{"t":10.07,"texto":"Abre tu regalo"},{"t":12.1,"texto":"Pon un fondo"}]},"03_horario":{"segundos":17.4,"pasos":[{"t":0,"texto":"Abre la pestaña Horario"},{"t":4.53,"texto":"Sube o baja la hora con las flechas"},{"t":7.93,"texto":"Copia el lunes a todos los días"},{"t":10.27,"texto":"Apaga un día. A las 10:00 se cierra"}]},"04_bloqueo":{"segundos":17.1,"pasos":[{"t":0,"texto":"Un minuto antes, sale este aviso"},{"t":4,"texto":"Se bloquea: escribe tu diario"},{"t":8.9,"texto":"Pulsa Guardar"},{"t":11.57,"texto":"Apaga con el botón, o espera la cuenta atrás"}]},"05_apps":{"segundos":15.1,"pasos":[{"t":0,"texto":"Abre la pestaña Apps"},{"t":2.73,"texto":"Elige de qué hora a qué hora se abre"},{"t":5.97,"texto":"Pon cuánto tiempo, como mucho"},{"t":9.4,"texto":"Fuera de su hora, no se abre"}]},"06_calendario":{"segundos":17.8,"pasos":[{"t":0,"texto":"Arrastra un bloque a su día y hora"},{"t":3.27,"texto":"Estira el borde de abajo"},{"t":7.43,"texto":"Ponle tareas en Organizar"},{"t":13.97,"texto":"Mira el mes entero"}]},"07_tareas":{"segundos":17.5,"pasos":[{"t":0,"texto":"Escribe una tarea y pulsa Enter"},{"t":3.53,"texto":"Añade una subtarea con el botón ↳"},{"t":9.87,"texto":"Marca cada una al terminarla"},{"t":12.57,"texto":"Al llegar al 100 %: ¡Completado!"}]},"08_diario":{"segundos":17.1,"pasos":[{"t":0,"texto":"Escribe lo que has avanzado hoy"},{"t":6.4,"texto":"Pulsa Guardar: pasa al historial"},{"t":9.57,"texto":"Abre el círculo de abajo a la derecha"},{"t":12.67,"texto":"Pasa las páginas de tu librito"}]},"09_reloj":{"segundos":15.4,"pasos":[{"t":0,"texto":"Activa el reloj"},{"t":2.17,"texto":"Elige uno de los 4 diseños"},{"t":6.9,"texto":"Pulsa Verlo ahora"},{"t":8.57,"texto":"Sale grande unos 10 s, y luego pequeño"}]},"10_barra":{"segundos":14.3,"pasos":[{"t":0,"texto":"Pulsa Añadir app y elige tus apps"},{"t":6.5,"texto":"Elige dónde va en la barra"},{"t":9.17,"texto":"O arrástrala tú por el mapa"}]},"11_avisos":{"segundos":15,"pasos":[{"t":0,"texto":"Pulsa Nuevo aviso"},{"t":2.33,"texto":"Pon la hora y escribe el aviso"},{"t":8.3,"texto":"Marca cuánto antes quieres el aviso"},{"t":10,"texto":"Sale abajo a la derecha"}]},"12_equipo":{"segundos":15.4,"pasos":[{"t":0,"texto":"Mira qué gasta tu equipo"},{"t":3.9,"texto":"Ordena la lista por RAM"},{"t":7.77,"texto":"Pulsa Analizar un archivo…"},{"t":11,"texto":"Lee el resultado: verde, ojo o peligro"}]},"13_novedades":{"segundos":16.2,"pasos":[{"t":0,"texto":"Mira el aviso, arriba a la derecha"},{"t":2.9,"texto":"Pulsa Actualizar"},{"t":7.5,"texto":"Espera: FOKS vuelve solo con las novedades"},{"t":10,"texto":"Pulsa Siguiente para ver cada novedad"}]}};</script>
+<script src="libro.js"></script>
+</body>
+</html>
