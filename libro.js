@@ -27,7 +27,7 @@ const nota = c => `<div class="nota"><b>Consejo</b>${c.c}</div>`;
 const LUPA = '<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 const indice = () => `<nav class="indice" aria-label="Capítulos">${[...CAPS.map(c => [c.n, c.t]), [CAPS.length + 1, "Preguntas"]].map(([n, t]) => `<button data-ir="${n}"><em>${n}</em><span>${t}</span><s></s><small>${UNO ? "" : n * 2}</small></button>`).join("")}</nav>`;
 const DUDAS = [
-  ["¿Y si lo cierro a la fuerza?", "Vuelve a abrirse y te hace 100 preguntas. Las respuestas, escritas."],
+  ["¿Puedo cerrar FOKS?", "Sí, desde la versión 1.0.1: clic derecho en su icono, junto al reloj de Windows, y «Cerrar FOKS». Vuelve al encender el ordenador."],
   ["¿Dónde están mis datos?", "En tu ordenador. Tu diario, tus tareas y tus horarios no se suben a ningún sitio."],
   ["He perdido el código de invitación", "Pídeselo a quien te invitó. Solo hace falta una vez por ordenador."],
   ["¿Qué pasa con lo que tengo abierto?", "Al bloquearse, Word, Excel y PowerPoint se guardan solos. Lo demás, guárdalo cuando salga el aviso."],
