@@ -1,0 +1,20 @@
+name: publicar
+on:
+  push:
+    branches: ['subida-*']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar la suma
+        run: test "$(sha256sum FOKS.exe | cut -d' ' -f1)" = "$(tr -d '[:space:]' < suma.txt)"
+      - name: Publicar la version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('version.json'))['version'])")
+          A="FOKS.exe version.json"; if [ -f FOKS-Manual.exe ]; then A="$A FOKS-Manual.exe"; fi
+          gh release create "v$V" $A --title "FOKS $V" --notes-file notas.md --target main --latest
